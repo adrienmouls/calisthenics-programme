@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Programmes Calisthenics Avancés</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- PayPal SDK -->
+  <script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID&currency=EUR"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      color: #222;
+    }
+    header {
+      background: #0a0a0a;
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+    }
+    section {
+      max-width: 1000px;
+      margin: 30px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+    }
+    h2 {
+      border-bottom: 2px solid #eee;
+      padding-bottom: 10px;
+    }
+    .program {
+      margin-bottom: 40px;
+    }
+    .price {
+      font-size: 28px;
+      color: #0a8f08;
+      font-weight: bold;
+    }
+    .paypal-button {
+      margin-top: 15px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Programmes Calisthenics – Niveau Avancé</h1>
+  <p>Full Planche • Maltese • Handstand Push-Ups</p>
+</header>
+
+<section>
+  <h2>📌 À qui s’adressent ces programmes ?</h2>
+  <p>
+    Ces méthodes sont destinées aux pratiquants avancés souhaitant développer
+    une force maximale, un contrôle articulaire et une technique propre.
+  </p>
+</section>
+
+<section class="program">
+  <h2>🔥 Programme Full Planche</h2>
+  <p>
+    Méthode progressive pour atteindre la planche complète :
+    scapula, gainage, straight arm strength.
+  </p>
+  <ul>
+    <li>Durée : 12 semaines</li>
+    <li>4–5 séances / semaine</li>
+    <li>Progressions structurées</li>
+  </ul>
+  <p><strong>Prérequis :</strong> Tuck planche 20s, 10 dips stricts</p>
+  <p class="price">49 €</p>
+  <div id="paypal-planche" class="paypal-button"></div>
+</section>
+
+<section class="program">
+  <h2>⚡ Programme Maltese</h2>
+  <p>
+    Développement extrême de la force bras tendus, épaules et biceps.
+  </p>
+  <ul>
+    <li>Durée : 16 semaines</li>
+    <li>Travail isométrique et excentrique</li>
+    <li>Prévention blessures incluse</li>
+  </ul>
+  <p><strong>Prérequis :</strong> Advanced tuck planche, straddle dips</p>
+  <p class="price">59 €</p>
+  <div id="paypal-maltese" class="paypal-button"></div>
+</section>
+
+<section class="program">
+  <h2>🤸 Programme Handstand Push-Ups</h2>
+  <p>
+    Passe du handstand assisté aux HSPU stricts et deficit.
+  </p>
+  <ul>
+    <li>Durée : 8 semaines</li>
+    <li>Force + équilibre</li>
+    <li>Mobilité épaules</li>
+  </ul>
+  <p><strong>Prérequis :</strong> Handstand contre mur 30s</p>
+  <p class="price">39 €</p>
+  <div id="paypal-hspu" class="paypal-button"></div>
+</section>
+
+<section>
+  <h2>⚠️ Avertissement</h2>
+  <p>
+    Ces programmes sont réservés à des pratiquants en bonne santé.
+    Consulte un professionnel si nécessaire.
+  </p>
+</section>
+
+<footer>
+  <p>© 2026 – Calisthenics Performance</p>
+</footer>
+
+<script>
+  function createButton(container, name, price) {
+    paypal.Buttons({
+      createOrder: function(data, actions) {
+        return actions.order.create({
+          purchase_units: [{
+            description: name,
+            amount: {
+              value: price
+            }
+          }]
+        });
+      },
+      onApprove: function(data, actions) {
+        return actions.order.capture().then(function(details) {
+          alert("Paiement validé ! Merci " + details.payer.name.given_name);
+        });
+      }
+    }).render(container);
+  }
+
+  createButton("#paypal-planche", "Programme Full Planche", "49.00");
+  createButton("#paypal-maltese", "Programme Maltese", "59.00");
+  createButton("#paypal-hspu", "Programme Handstand Push-Ups", "39.00");
+</script>
+
+</body>
+</html>
